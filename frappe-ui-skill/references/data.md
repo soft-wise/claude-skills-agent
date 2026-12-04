@@ -38,9 +38,11 @@ import { useCall } from 'frappe-ui'
 
 const ping = useCall({ url: 'frappe.ping' })
 
-// A method you call on demand, rather than on mount:
+// A method you call on demand, rather than on mount.
+// A method that writes needs `method: 'POST'` (see below).
 const renameTodo = useCall({
   url: 'frappe.client.rename_doc',
+  method: 'POST',
   immediate: false,
 })
 async function rename() {
@@ -55,6 +57,16 @@ async function rename() {
 
 `reload()` refetches. `submit(params)` sends a call with parameters and
 **rejects** on failure, so wrap it in `try`/`catch`.
+
+**`useCall` sends GET unless you pass `method`.** In `useCall.ts` the option
+defaults to `'GET'`; `'POST'`, `'PUT'` and `'DELETE'` are the other values, and
+`submit()` does not change it. Frappe restricts its write methods to POST or
+PUT and rejects a GET with a permission error: on Frappe `version-16`,
+`frappe/client.py` declares `set_value`, `insert`, `save`, `rename_doc`,
+`submit`, `cancel` and `bulk_update` with `methods=["POST", "PUT"]`, and
+`delete` with `["DELETE", "POST"]`. A GET also puts the parameters in the query
+string. Pass `method: 'POST'` for any call that changes data. A read such as
+`frappe.ping` or `frappe.client.get_list` works with the default.
 
 ## useList
 
