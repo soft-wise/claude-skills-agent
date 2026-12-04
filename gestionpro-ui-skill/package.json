@@ -1,0 +1,12 @@
+{
+  "name": "gestionpro-ui-skill",
+  "version": "0.2.0",
+  "description": "Agent skill for building ERPNext 16 and other web interfaces in the GestionPro UI system: a 58-part HTML catalogue, a scoped drop-in stylesheet, a Frappe fieldtype map, and a markup auditor.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit": "node scripts/audit-ui.mjs"
+  },
+  "license": "MIT"
+}
